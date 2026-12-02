@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: skillrora
+    runtime: node
+    rootDir: skillrora
+    # --include=dev: vite is a devDependency and NODE_ENV=production would otherwise skip it
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ESCROW_MODE
+        value: simulated
+      - key: APP_URL
+        sync: false
